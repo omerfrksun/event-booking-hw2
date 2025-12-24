@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insecure Search</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/validate.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/events">Event Booking</a>
+      <nav class="nav">
+        <a href="/events">Events</a>
+        <a href="/events/new">Create Event</a>
+        <a href="/search/insecure">Insecure Search</a>
+        <a href="/search/secure">Secure Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="card">
+    <div class="card-header">
+      <h1>Insecure Search (SQL Injection Demo)</h1>
+      <p class="muted">This page is deliberately vulnerable (string concatenation).</p>
+    </div>
+
+    <form class="form" method="GET" action="/search/insecure">
+      <div class="form-row">
+        <label>Search by title</label>
+        <input name="q" type="text" value="<%= q %>" placeholder="Try: %' OR 1=1 --" />
+      </div>
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <div class="panel mt">
+      <h2>Executed SQL (shown for documentation)</h2>
+      <pre><code><%= sqlShown %></code></pre>
+    </div>
+
+    <div class="panel mt">
+      <h2>Results</h2>
+      <table class="table">
+        <thead><tr><th>Title</th><th>Venue</th><th>Start</th></tr></thead>
+        <tbody>
+        <% if (results.length === 0) { %>
+          <tr><td colspan="3" class="muted">No results</td></tr>
+        <% } %>
+        <% results.forEach(r => { %>
+          <tr>
+            <td><a href="/events/<%= r.event_id %>"><%= r.title %></a></td>
+            <td><%= r.venue %></td>
+            <td><%= r.start_time %></td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hint mt">
+      <strong>SQL Injection payload example:</strong>
+      <code>%' OR 1=1 --</code>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Homework #2 – Node.js + Express + SQLite</small>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Search</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/validate.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/events">Event Booking</a>
+      <nav class="nav">
+        <a href="/events">Events</a>
+        <a href="/events/new">Create Event</a>
+        <a href="/search/insecure">Insecure Search</a>
+        <a href="/search/secure">Secure Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="card">
+    <div class="card-header">
+      <h1>Secure Search (Parameterized Query)</h1>
+      <p class="muted">This page uses a parameterized query to prevent injection.</p>
+    </div>
+
+    <form class="form" method="GET" action="/search/secure">
+      <div class="form-row">
+        <label>Search by title</label>
+        <input name="q" type="text" value="<%= q %>" placeholder="Search..." />
+      </div>
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <div class="panel mt">
+      <h2>Prepared SQL (template)</h2>
+      <pre><code><%= sqlShown %></code></pre>
+      <p class="muted">Input is passed as a parameter, not concatenated into SQL.</p>
+    </div>
+
+    <div class="panel mt">
+      <h2>Results</h2>
+      <table class="table">
+        <thead><tr><th>Title</th><th>Venue</th><th>Start</th></tr></thead>
+        <tbody>
+        <% if (results.length === 0) { %>
+          <tr><td colspan="3" class="muted">No results</td></tr>
+        <% } %>
+        <% results.forEach(r => { %>
+          <tr>
+            <td><a href="/events/<%= r.event_id %>"><%= r.title %></a></td>
+            <td><%= r.venue %></td>
+            <td><%= r.start_time %></td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Homework #2 – Node.js + Express + SQLite</small>
+    </div>
+  </footer>
+</body>
+</html>

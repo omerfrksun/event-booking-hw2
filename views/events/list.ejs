@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/validate.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/events">Event Booking</a>
+      <nav class="nav">
+        <a href="/events">Events</a>
+        <a href="/events/new">Create Event</a>
+        <a href="/search/insecure">Insecure Search</a>
+        <a href="/search/secure">Secure Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="card">
+    <div class="card-header">
+      <h1>Events</h1>
+      <p class="muted">Master page (READ). Click an event to open the detail page (master-detail).</p>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Organizer</th>
+          <th>Venue</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Capacity</th>
+        </tr>
+      </thead>
+      <tbody>
+      <% events.forEach(e => { %>
+        <tr>
+          <td><a href="/events/<%= e.event_id %>"><%= e.title %></a></td>
+          <td><%= e.organizer_name %></td>
+          <td><%= e.venue %></td>
+          <td><%= e.start_time %></td>
+          <td><%= e.end_time %></td>
+          <td><%= e.capacity %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Homework #2 – Node.js + Express + SQLite</small>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Event</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/validate.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/events">Event Booking</a>
+      <nav class="nav">
+        <a href="/events">Events</a>
+        <a href="/events/new">Create Event</a>
+        <a href="/search/insecure">Insecure Search</a>
+        <a href="/search/secure">Secure Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="card">
+    <div class="card-header">
+      <h1>Create New Event</h1>
+      <p class="muted">CREATE operation (single-table insert into Event).</p>
+    </div>
+
+    <form class="form" method="POST" action="/events" onsubmit="return validateEventForm(this);">
+      <div class="form-row">
+        <label>Organizer</label>
+        <select name="organizer_id" required>
+          <% organizers.forEach(o => { %>
+            <option value="<%= o.organizer_id %>"><%= o.name %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Title</label>
+        <input name="title" type="text" placeholder="Event title" required />
+        <small class="error"></small>
+      </div>
+
+      <div class="form-row">
+        <label>Venue</label>
+        <input name="venue" type="text" placeholder="Venue" required />
+        <small class="error"></small>
+      </div>
+
+      <div class="grid2">
+        <div class="form-row">
+          <label>Start time</label>
+          <input name="start_time" type="datetime-local" required />
+          <small class="error"></small>
+        </div>
+        <div class="form-row">
+          <label>End time</label>
+          <input name="end_time" type="datetime-local" required />
+          <small class="error"></small>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="form-row">
+          <label>Capacity</label>
+          <input name="capacity" type="number" min="1" max="100000" required />
+          <small class="error"></small>
+        </div>
+        <div class="form-row">
+          <label>tags_un1nf (comma-separated)</label>
+          <input name="tags_un1nf" type="text" placeholder="music,rock,open-air" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Description</label>
+        <textarea name="description" rows="4" placeholder="Optional description..."></textarea>
+      </div>
+
+      <div class="row row-between">
+        <a class="btn btn-ghost" href="/events">Back</a>
+        <button class="btn" type="submit">Create</button>
+      </div>
+    </form>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Homework #2 – Node.js + Express + SQLite</small>
+    </div>
+  </footer>
+</body>
+</html>
