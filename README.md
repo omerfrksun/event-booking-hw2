@@ -1,5 +1,11 @@
 # Homework #2 - Event Booking Platform (Node.js + Express + SQLite)
 
+## Demo Video
+
+[![Event Booking Platform Demo](https://img.youtube.com/vi/GnG_GKE7TKw/maxresdefault.jpg)](https://youtu.be/GnG_GKE7TKw)
+
+> 🎬 Click the thumbnail to watch the demo on YouTube.
+
 ## Quick Start
 1) npm install
 2) npm run init-db
