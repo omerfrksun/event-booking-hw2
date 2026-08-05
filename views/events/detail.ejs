@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Detail</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/validate.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/events">Event Booking</a>
+      <nav class="nav">
+        <a href="/events">Events</a>
+        <a href="/events/new">Create Event</a>
+        <a href="/search/insecure">Insecure Search</a>
+        <a href="/search/secure">Secure Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="card">
+    <div class="card-header">
+      <div class="row row-between">
+        <div>
+          <h1><%= event.title %></h1>
+          <p class="muted"><strong>Organizer:</strong> <%= event.organizer_name %></p>
+          <p class="muted"><strong>Venue:</strong> <%= event.venue %></p>
+<%
+  const fmtDT = (s) => (s || "").replace("T", " ");
+%>
+<p class="muted"><strong>Time:</strong> <%= fmtDT(event.start_time) %> → <%= fmtDT(event.end_time) %></p>
+          <p class="muted"><strong>Capacity:</strong> <%= event.capacity %></p>
+          <p class="muted"><strong>tags_un1nf:</strong> <code><%= event.tags_un1nf || "" %></code></p>
+        </div>
+        <div>
+          <a class="btn" href="/events/<%= event.event_id %>/edit">Edit Event</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Ticket Types (Detail of 1:N)</h2>
+	<div class="row" style="margin: 10px 0;">
+  	<a class="btn" href="/ticket-types/new?event_id=<%= event.event_id %>">Add Ticket Type</a>
+	</div>
+
+        <p class="muted">Detail section. Includes DELETE operation (remove a ticket type).</p>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Quota</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          <% if (ticketTypes.length === 0) { %>
+            <tr><td colspan="4" class="muted">No ticket types found.</td></tr>
+          <% } %>
+          <% ticketTypes.forEach(t => { %>
+            <tr>
+              <td><%= t.name %></td>
+              <td><%= t.price %></td>
+              <td><%= t.quota %></td>
+             <td>
+  <div class="row">
+    <a class="btn btn-ghost" href="/ticket-types/<%= t.ticket_type_id %>/edit">Edit</a>
+
+    <form method="POST"
+          action="/ticket-types/<%= t.ticket_type_id %>/delete"
+          onsubmit="return confirm('Delete this ticket type?');">
+      <button class="btn btn-danger" type="submit">Delete</button>
+    </form>
+  </div>
+</td>
+            </tr>
+          <% }) %>
+          </tbody>
+        </table>
+
+        <div class="hint">
+          <strong>Note:</strong> For simplicity, this homework demonstrates DELETE on TicketType. You can extend it to add ticket types.
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Categories (M:N)</h2>
+        <p class="muted">Event ↔ Category many-to-many via EventCategory.</p>
+        <ul class="pill-list">
+          <% if (categories.length === 0) { %>
+            <li class="pill muted">No categories assigned</li>
+          <% } %>
+          <% categories.forEach(c => { %>
+            <li class="pill"><%= c.name %></li>
+          <% }) %>
+        </ul>
+        <h2 class="mt">Description</h2>
+        <p><%= event.description || "—" %></p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Homework #2 – Node.js + Express + SQLite</small>
+    </div>
+  </footer>
+</body>
+</html>
