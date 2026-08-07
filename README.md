@@ -1,4 +1,4 @@
-# Homework #2 - Event Booking Platform (Node.js + Express + SQLite) http://localhost:3000/
+# Homework #2 - Event Booking Platform (Node.js + Express + SQLite) https://event-booking-hw2.onrender.com
 
 ## Demo Video 
 
@@ -10,7 +10,7 @@
 1) npm install
 2) npm run init-db
 3) npm start
-4) Open http://localhost:3000
+4) Open http:https://event-booking-hw2.onrender.com
 
 ## Requirement Coverage
 - DB connection layer: db/connection.js
