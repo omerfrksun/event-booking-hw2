@@ -1,6 +1,6 @@
-# Homework #2 - Event Booking Platform (Node.js + Express + SQLite)
+# Homework #2 - Event Booking Platform (Node.js + Express + SQLite) http://localhost:3000/
 
-## Demo Video
+## Demo Video 
 
 [![Event Booking Platform Demo](https://img.youtube.com/vi/GnG_GKE7TKw/maxresdefault.jpg)](https://youtu.be/GnG_GKE7TKw)
 
